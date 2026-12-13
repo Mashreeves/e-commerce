@@ -1,4 +1,4 @@
-import os
+﻿import os
 import sys
 from pathlib import Path
 
@@ -23,7 +23,8 @@ if not SECRET_KEY:
             'SECRET_KEY must be set in the environment (or .env) when DEBUG=False.')
 
 # Hosts and domain configuration
-ALLOWED_HOSTS = [x.strip() for x in os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',') if x.strip()]
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".onrender.com"]
+CSRF_TRUSTED_ORIGINS = ["https://*.onrender.com"]
 for _d in ('.ngrok-free.app', '.ngrok-free.dev', '.ngrok.io'):
     if _d not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(_d)
@@ -207,3 +208,4 @@ LOGGING = {
         'django.request': {'handlers': ['file', 'mail_admins'], 'level': 'ERROR', 'propagate': False},
     },
 }
+
