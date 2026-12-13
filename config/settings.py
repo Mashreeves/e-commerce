@@ -1,4 +1,6 @@
 ﻿import os
+import dj_database_url
+import os
 import sys
 from pathlib import Path
 
@@ -91,14 +93,10 @@ TEMPLATES = [{
 }]
 
 DATABASES = {
-    'default': {
-        'ENGINE': os.getenv('DB_ENGINE') or 'django.db.backends.sqlite3',
-        'NAME': os.getenv('DB_NAME') or BASE_DIR / 'db.sqlite3',
-        'USER': os.getenv('DB_USER', ''),
-        'PASSWORD': os.getenv('DB_PASSWORD', ''),
-        'HOST': os.getenv('DB_HOST', ''),
-        'PORT': os.getenv('DB_PORT', ''),
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+    )
 }
 
 LANGUAGE_CODE = 'en-us'
@@ -212,3 +210,4 @@ LOGGING = {
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.onrender.com']
 CSRF_TRUSTED_ORIGINS = ['https://*.onrender.com']
+
